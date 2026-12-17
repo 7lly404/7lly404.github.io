@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luochen Xu — Computer Vision &amp; Multimodal Learning</title>
+  <meta name="description" content="Luochen Xu is an undergraduate student at Hainan University interested in computer vision, multimodal learning, and AI for science.">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Luochen Xu — Computer Vision &amp; Multimodal Learning">
+  <meta property="og:description" content="Undergraduate student at Hainan University. Interests: computer vision, multimodal learning, and AI for science.">
+
+  <!-- Inline favicon: monogram -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23234a7c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3ELX%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #fffdf9;
+      --ink: #161616;
+      --muted: #6d6a63;
+      --faint: #918d84;
+      --line: rgba(22, 22, 22, 0.12);
+      --accent: #234a7c;
+      --accent-soft: #e9eff7;
+      --shadow: 0 1px 2px rgba(22, 22, 22, 0.04), 0 8px 24px rgba(22, 22, 22, 0.04);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --surface: #17191c;
+        --ink: #ecebe6;
+        --muted: #9b9a94;
+        --faint: #77766f;
+        --line: rgba(255, 255, 255, 0.12);
+        --accent: #8fb4e8;
+        --accent-soft: #1b2432;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(880px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* ---------- Header / Nav ---------- */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav.links {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav.links a {
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav.links a:hover,
+    nav.links a:focus-visible {
+      color: var(--ink);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 92px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 28px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .tagline {
+      margin: 26px 0 0;
+      max-width: 610px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    .lede {
+      margin: 28px 0 0;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ---------- Sections ---------- */
+    section.block {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      letter-spacing: -0.015em;
+    }
+
+    .body-copy {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .body-copy + .body-copy {
+      margin-top: 18px;
+    }
+
+    .body-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Research cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 24px 22px 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    }
+
+    .card .index {
+      display: block;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--faint);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Now list */
+    .now-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-width: 700px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .now-list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .now-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.8;
+    }
+
+    /* Work */
+    .work {
+      display: grid;
+      gap: 18px;
+    }
+
+    .work-item {
+      display: block;
+      padding: 26px 26px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .work-item:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    }
+
+    .work-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .work-item h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .work-item p {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    /* Direction */
+    .direction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .direction {
+      padding: 24px 24px 26px;
+      border-left: 2px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .direction h3 {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .direction p {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      line-height: 1.55;
+    }
+
+    /* Contact */
+    section.contact {
+      border-bottom: 0;
+      padding-bottom: 72px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      max-width: 520px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row dt {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .contact-row dd {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .contact-row a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .contact-row a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    /* Footer */
+    footer.site {
+      padding: 28px 0 42px;
+      color: var(--faint);
+      font-size: 0.78rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- Motion ---------- */
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .rise {
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.14s; }
+    .d3 { animation-delay: 0.23s; }
+    .d4 { animation-delay: 0.32s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rise { animation: none; }
+      .card, .work-item, .btn { transition: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      .cards,
+      .direction-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 68px 0 56px;
+      }
+
+      nav.links {
+        gap: 18px;
+      }
+
+      nav.links a {
+        font-size: 0.72rem;
+      }
+
+      .section-head {
+        margin-bottom: 26px;
+      }
+
+      section.block {
+        padding: 52px 0;
+      }
+
+      .contact-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .contact-row dd {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        width: min(880px, calc(100% - 36px));
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      nav.links {
+        gap: 14px;
+      }
+
+      .work-top {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      header.site {
+        position: static;
+        backdrop-filter: none;
+      }
+
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .hero-actions {
+        display: none;
+      }
+
+      .card,
+      .work-item {
+        box-shadow: none;
+      }
+
+      section.block {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Home">Luochen Xu<span>.</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#work">Work</a>
+        <a href="#direction">Direction</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker rise d1">Undergraduate Student · Hainan University</p>
+        <h1 class="rise d2">Luochen Xu</h1>
+        <p class="tagline rise d3">Exploring how machines see, read, and reason about the visual world.</p>
+        <p class="lede rise d4">
+          I am an undergraduate student in the School of Materials Science and Engineering at Hainan University.
+          My current interests lie in computer vision and multimodal learning — particularly how vision-language
+          models perceive, ground, and reason about visual information in scientific contexts.
+        </p>
+        <div class="hero-actions rise d4">
+          <a class="btn primary" href="#research">Research Interests</a>
+          <a class="btn" href="https://github.com/7lly404" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>About</h2>
+        </div>
+        <p class="body-copy">
+          I am at an early stage of my research journey. Trained in materials science, I am especially drawn to
+          problems where <strong>visual and multimodal models meet scientific data</strong> — from reading complex
+          figures to judging whether a model's interpretation is genuinely grounded.
+        </p>
+        <p class="body-copy">
+          My goal is to build rigorous foundations in deep learning, Transformer architectures, and experimental
+          method, and to contribute to the research community through careful work, open benchmarks, and reproducible
+          code. Looking ahead, I hope to publish research and take part in leading computer vision and artificial
+          intelligence conferences such as <strong>CVPR, ICCV, ECCV, NeurIPS, ICML, and ICLR</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="block" id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Research Interests</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="index">R.01</span>
+            <h3>Computer Vision</h3>
+            <p>Visual representation and understanding, with a focus on scientific figures, charts, and experimental imagery.</p>
+          </article>
+          <article class="card">
+            <span class="index">R.02</span>
+            <h3>Multimodal Learning</h3>
+            <p>Vision-language models: grounding, condition-aware reasoning, and trustworthy evaluation of multimodal systems.</p>
+          </article>
+          <article class="card">
+            <span class="index">R.03</span>
+            <h3>AI for Science</h3>
+            <p>Turning dense scientific literature and characterization data into knowledge that can be checked, compared, and reused.</p>
+          </article>
+        </div>
+
+        <div style="height: 40px;"></div>
+
+        <div class="section-head">
+          <span class="section-num">Now</span>
+          <h2>Current Focus</h2>
+        </div>
+        <ul class="now-list">
+          <li>Building foundations in deep learning, Transformers, and modern vision-language architectures.</li>
+          <li>Reading and reproducing recent work on multimodal reasoning and evaluation.</li>
+          <li>Developing small, open tools for analysing materials papers and their visual data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="block" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Selected Work</h2>
+        </div>
+        <div class="work">
+          <a class="work-item" href="https://github.com/7lly404/MindPaw" target="_blank" rel="noopener">
+            <div class="work-top">
+              <h3>MindPaw</h3>
+              <span class="work-link">View repository ↗</span>
+            </div>
+            <p>
+              An open-source, low-cost quadruped robot built on ESP8266. It combines voice interaction,
+              camera-based gesture recognition with a lightweight MLP, LLM-powered conversation, and a
+              browser interface. Hardware schematics, firmware, and 3D-print files are released openly.
+            </p>
+            <div class="tags">
+              <span class="tag">Embedded AI</span>
+              <span class="tag">Gesture Recognition</span>
+              <span class="tag">Open Source</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direction -->
+    <section class="block" id="direction">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Direction</h2>
+        </div>
+        <div class="direction-grid">
+          <div class="direction">
+            <h3>Near Term</h3>
+            <p>Learn deeply, replicate carefully, and contribute through open evaluation tools and reproducible pipelines.</p>
+          </div>
+          <div class="direction">
+            <h3>Long Term</h3>
+            <p>Work on vision and multimodal problems that are technically sound, empirically honest, and useful beyond the benchmark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="block contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>Contact</h2>
+        </div>
+        <dl class="contact-list">
+          <div class="contact-row">
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/7lly404" target="_blank" rel="noopener">github.com/7lly404</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Email</dt>
+            <!-- Replace the placeholder below with your Hainan University email address -->
+            <dd><a href="mailto:your.name@hainanu.edu.cn">your.name@hainanu.edu.cn</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Affiliation</dt>
+            <dd>School of Materials Science and Engineering, Hainan University</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Location</dt>
+            <dd>Haikou, China</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap footer-inner">
+      <span>© 2026 Luochen Xu</span>
+      <span>Last updated · December 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
